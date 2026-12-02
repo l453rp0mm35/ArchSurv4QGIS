@@ -123,6 +123,11 @@ ArchSurv4QGIS Synthesis processes delimited Text imported into QGIS as point dat
 
 - "**code**" contains additional feature-information
 
+### Converting raw total station data (AS4RAW)
+
+Many instruments cannot export a plain `point_ID,x,y,z,code` table: they write Leica GSI, Sokkia SDR, Nikon RAW, Carlson RW5 or their own text layout, drop the leading zeros of point IDs or keep codes on separate lines. **[AS4RAW](https://github.com/l453rp0mm35/AS4RAW)** reads these files and writes the point list Synthesis needs.
+
+In QGIS, add `AS4RAW_QGIS.py` to the Processing Toolbox (Python icon → *Add Script to Toolbox…*). It appears under **Scripts → AS4QGIS**, reads the raw file and creates an editable point layer that goes straight into Synthesis. Alternatively, the AS4RAW desktop program writes a CSV that you load as Delimited Text layer.
 
 ### Import Input Data
 
