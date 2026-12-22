@@ -13,8 +13,6 @@ It is a suite of two adjustable `.model3` algorithm pipelines for the QGIS Proce
 
 > Looking for a CAD-based solution (AutoCAD / BricsCAD)? **[AS4CAD](https://github.com/l453rp0mm35/ArchSurv4CAD)** reads the same survey files and the same point-ID scheme.
 
-![Excavation plan drawn with AS4QGIS Synthesis](media/excavation_plan.png)
-
 ### See it work
 
 [![AS4QGIS on YouTube – click to play](https://img.youtube.com/vi/gIjIeYVAfY4/maxresdefault.jpg)](https://www.youtube.com/watch?v=gIjIeYVAfY4)
