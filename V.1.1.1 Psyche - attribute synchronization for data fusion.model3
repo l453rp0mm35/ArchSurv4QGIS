@@ -1,0 +1,1509 @@
+<!DOCTYPE model>
+<Option type="Map">
+  <Option name="children" type="Map">
+    <Option name="native:aggregate_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:aggregate"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Groups all vertices by their 'ID' and calculates the maximum elevation ('maxH') and minimum elevation ('minH') for each group.  Each feature ID receives its highest and lowest elevation values."/>
+        <Option name="component_height" type="double" value="149.57909463654482"/>
+        <Option name="component_pos_x" type="double" value="1196.0748524420435"/>
+        <Option name="component_pos_y" type="double" value="1079.9135237812839"/>
+        <Option name="component_width" type="double" value="199.5893408151195"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="F.3 - Aggregate Elevation by ID"/>
+      <Option name="component_height" type="double" value="109.69222978846932"/>
+      <Option name="component_pos_x" type="double" value="858.1695009899538"/>
+      <Option name="component_pos_y" type="double" value="1078.8918289168053"/>
+      <Option name="component_width" type="double" value="226.24218210201863"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:aggregate_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="AGGREGATES" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="List">
+              <Option type="Map">
+                <Option name="aggregate" type="QString" value="first_value"/>
+                <Option name="delimiter" type="QString" value=","/>
+                <Option name="input" type="QString" value="&quot;ID&quot;"/>
+                <Option name="length" type="int" value="0"/>
+                <Option name="name" type="QString" value="ID"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="2"/>
+                <Option name="type_name" type="QString" value="integer"/>
+              </Option>
+              <Option type="Map">
+                <Option name="aggregate" type="QString" value="maximum"/>
+                <Option name="delimiter" type="QString" value=","/>
+                <Option name="input" type="QString" value="&quot;z&quot;"/>
+                <Option name="length" type="int" value="20"/>
+                <Option name="name" type="QString" value="maxH"/>
+                <Option name="precision" type="int" value="3"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="6"/>
+                <Option name="type_name" type="QString" value="double precision"/>
+              </Option>
+              <Option type="Map">
+                <Option name="aggregate" type="QString" value="minimum"/>
+                <Option name="delimiter" type="QString" value=","/>
+                <Option name="input" type="QString" value="&quot;z&quot;"/>
+                <Option name="length" type="int" value="20"/>
+                <Option name="name" type="QString" value="minH"/>
+                <Option name="precision" type="int" value="3"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="6"/>
+                <Option name="type_name" type="QString" value="double precision"/>
+              </Option>
+            </Option>
+          </Option>
+        </Option>
+        <Option name="GROUP_BY" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="ID"/>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:fieldcalculator_12"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:extractvertices_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:extractvertices"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Extracts all vertices (nodes) from line and polygon geometries and creates point features from them.  Each vertex retains the attributes of the original feature,  enabling height analysis."/>
+        <Option name="component_height" type="double" value="189.74228183158067"/>
+        <Option name="component_pos_x" type="double" value="1195.5585604626674"/>
+        <Option name="component_pos_y" type="double" value="740.1416809574037"/>
+        <Option name="component_width" type="double" value="202.2145887245162"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="F.1 - Vertex Extraction"/>
+      <Option name="component_height" type="double" value="109.53948289004813"/>
+      <Option name="component_pos_x" type="double" value="858.2162402743397"/>
+      <Option name="component_pos_y" type="double" value="763.1328431345697"/>
+      <Option name="component_width" type="double" value="226.53147061648798"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:extractvertices_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:mergevectorlayers_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:fieldcalculator_12" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:fieldcalculator"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Calculates a Z-value (elevation) for each extracted vertex and stores it in the new field 'z' as a decimal number with 3 decimal places."/>
+        <Option name="component_height" type="double" value="146.00884357339066"/>
+        <Option name="component_pos_x" type="double" value="1195.5502686432633"/>
+        <Option name="component_pos_y" type="double" value="919.627035447882"/>
+        <Option name="component_width" type="double" value="200.66499328961993"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="F.2 - Calculate Vertex Elevations"/>
+      <Option name="component_height" type="double" value="110.75995182082625"/>
+      <Option name="component_pos_x" type="double" value="858.925921048397"/>
+      <Option name="component_pos_y" type="double" value="917.5608113867235"/>
+      <Option name="component_width" type="double" value="225.24014704401725"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:fieldcalculator_12"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELD_LENGTH" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="0"/>
+          </Option>
+        </Option>
+        <Option name="FIELD_NAME" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="z"/>
+          </Option>
+        </Option>
+        <Option name="FIELD_PRECISION" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="3"/>
+          </Option>
+        </Option>
+        <Option name="FIELD_TYPE" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="0"/>
+          </Option>
+        </Option>
+        <Option name="FORMULA" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value=" $z "/>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:extractvertices_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:fieldcalculator_6" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:fieldcalculator"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Generates a pseudo-date 'maxHtemp' from the maximum elevation value. The integer part is interpreted as the year (plus 1000), the decimal part determines the month (in 100-unit steps). Enables temporal visualization in QGIS."/>
+        <Option name="component_height" type="double" value="202.28742666931635"/>
+        <Option name="component_pos_x" type="double" value="1196.0195911831893"/>
+        <Option name="component_pos_y" type="double" value="1465.1895842427862"/>
+        <Option name="component_width" type="double" value="197.1566129239825"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="G.1 - Generate Temporal Date from maxH"/>
+      <Option name="component_height" type="double" value="111.3488081059551"/>
+      <Option name="component_pos_x" type="double" value="858.6141767022355"/>
+      <Option name="component_pos_y" type="double" value="1488.9727328006604"/>
+      <Option name="component_width" type="double" value="226.69709191450917"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:fieldcalculator_6"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELD_LENGTH" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="0"/>
+          </Option>
+        </Option>
+        <Option name="FIELD_NAME" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="maxHtemp"/>
+          </Option>
+        </Option>
+        <Option name="FIELD_PRECISION" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="0"/>
+          </Option>
+        </Option>
+        <Option name="FIELD_TYPE" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="3"/>
+          </Option>
+        </Option>
+        <Option name="FORMULA" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="make_date(&#xa;    to_int(substr(to_string(&quot;maxH&quot; + 1000), 1, 4)),&#xa;    CASE &#xa;        WHEN to_int(right(rpad(to_string(&quot;maxH&quot; + 1000), 8, '0'), 3)) &lt; 100 THEN 1&#xa;        WHEN to_int(right(rpad(to_string(&quot;maxH&quot; + 1000), 8, '0'), 3)) &lt; 200 THEN 2&#xa;        WHEN to_int(right(rpad(to_string(&quot;maxH&quot; + 1000), 8, '0'), 3)) &lt; 300 THEN 3&#xa;        WHEN to_int(right(rpad(to_string(&quot;maxH&quot; + 1000), 8, '0'), 3)) &lt; 400 THEN 4&#xa;        WHEN to_int(right(rpad(to_string(&quot;maxH&quot; + 1000), 8, '0'), 3)) &lt; 500 THEN 5&#xa;        WHEN to_int(right(rpad(to_string(&quot;maxH&quot; + 1000), 8, '0'), 3)) &lt; 600 THEN 6&#xa;        WHEN to_int(right(rpad(to_string(&quot;maxH&quot; + 1000), 8, '0'), 3)) &lt; 700 THEN 7&#xa;        WHEN to_int(right(rpad(to_string(&quot;maxH&quot; + 1000), 8, '0'), 3)) &lt; 800 THEN 8&#xa;        WHEN to_int(right(rpad(to_string(&quot;maxH&quot; + 1000), 8, '0'), 3)) &lt; 900 THEN 9&#xa;        ELSE 10&#xa;    END,&#xa;    1&#xa;)"/>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:joinattributestable_3"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:fieldcalculator_8" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:fieldcalculator"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Generates a pseudo-date 'minHtemp' from the minimum elevation value. The integer part is interpreted as the year (plus 1000), the decimal part determines the month (in 100-unit steps). Enables temporal visualization in QGIS."/>
+        <Option name="component_height" type="double" value="192.22089522408763"/>
+        <Option name="component_pos_x" type="double" value="1196.028415443976"/>
+        <Option name="component_pos_y" type="double" value="1673.5380750168213"/>
+        <Option name="component_width" type="double" value="197.15554859086913"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="G.2 - Generate Temporal Date from minH"/>
+      <Option name="component_height" type="double" value="113.23971191228641"/>
+      <Option name="component_pos_x" type="double" value="859.2447046428521"/>
+      <Option name="component_pos_y" type="double" value="1655.624146599893"/>
+      <Option name="component_width" type="double" value="226.6970919145091"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:fieldcalculator_8"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELD_LENGTH" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="0"/>
+          </Option>
+        </Option>
+        <Option name="FIELD_NAME" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="minHtemp"/>
+          </Option>
+        </Option>
+        <Option name="FIELD_PRECISION" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="0"/>
+          </Option>
+        </Option>
+        <Option name="FIELD_TYPE" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="3"/>
+          </Option>
+        </Option>
+        <Option name="FORMULA" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="make_date(&#xa;    to_int(substr(to_string(&quot;minH&quot; + 1000), 1, 4)),&#xa;    CASE&#xa;        WHEN to_int(right(rpad(to_string(&quot;minH&quot; + 1000), 8, '0'), 3)) &lt; 100 THEN 1&#xa;        WHEN to_int(right(rpad(to_string(&quot;minH&quot; + 1000), 8, '0'), 3)) &lt; 200 THEN 2&#xa;        WHEN to_int(right(rpad(to_string(&quot;minH&quot; + 1000), 8, '0'), 3)) &lt; 300 THEN 3&#xa;        WHEN to_int(right(rpad(to_string(&quot;minH&quot; + 1000), 8, '0'), 3)) &lt; 400 THEN 4&#xa;        WHEN to_int(right(rpad(to_string(&quot;minH&quot; + 1000), 8, '0'), 3)) &lt; 500 THEN 5&#xa;        WHEN to_int(right(rpad(to_string(&quot;minH&quot; + 1000), 8, '0'), 3)) &lt; 600 THEN 6&#xa;        WHEN to_int(right(rpad(to_string(&quot;minH&quot; + 1000), 8, '0'), 3)) &lt; 700 THEN 7&#xa;        WHEN to_int(right(rpad(to_string(&quot;minH&quot; + 1000), 8, '0'), 3)) &lt; 800 THEN 8&#xa;        WHEN to_int(right(rpad(to_string(&quot;minH&quot; + 1000), 8, '0'), 3)) &lt; 900 THEN 9&#xa;        ELSE 10&#xa;    END,&#xa;    1&#xa;)"/>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:fieldcalculator_6"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:filter_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config" type="Map">
+        <Option name="outputs" type="List">
+          <Option type="Map">
+            <Option name="expression" type="QString" value=" @identifier_composition = 0"/>
+            <Option name="isModelOutput" type="bool" value="false"/>
+            <Option name="name" type="QString" value="ID+CODE"/>
+          </Option>
+          <Option type="Map">
+            <Option name="expression" type="QString" value=" @identifier_composition = 1"/>
+            <Option name="isModelOutput" type="bool" value="false"/>
+            <Option name="name" type="QString" value="ID_CODE"/>
+          </Option>
+          <Option type="Map">
+            <Option name="expression" type="QString" value=" @identifier_composition = 2"/>
+            <Option name="isModelOutput" type="bool" value="false"/>
+            <Option name="name" type="QString" value="CODE_ID"/>
+          </Option>
+        </Option>
+      </Option>
+      <Option name="alg_id" type="QString" value="native:filter"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Filters the input features based on the selected identifier composition into three separate outputs: 'ID'+'Code', 'ID_Code', or 'Code_ID'.  Each output is processed separately in parallel paths."/>
+        <Option name="component_height" type="double" value="103.11034450688311"/>
+        <Option name="component_pos_x" type="double" value="1309.566312878468"/>
+        <Option name="component_pos_y" type="double" value="151.40758205658054"/>
+        <Option name="component_width" type="double" value="226.4919733217099"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="A.1 - Filter by Identifier Composition"/>
+      <Option name="component_height" type="double" value="104.37945955838074"/>
+      <Option name="component_pos_x" type="double" value="1004.6229870913953"/>
+      <Option name="component_pos_y" type="double" value="151.20876220468136"/>
+      <Option name="component_width" type="double" value="228.29127379213156"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:filter_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="parameter_name" type="QString" value="input_layer"/>
+            <Option name="source" type="int" value="0"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:joinattributestable_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:joinattributestable"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Joins the attributes calculated from vertices (maxH, minH, maxHtemp, minHtemp) with the original input layer via the 'ID' field.  The original line and polygon geometries receive the calculated elevation information."/>
+        <Option name="component_height" type="double" value="181.4902966988991"/>
+        <Option name="component_pos_x" type="double" value="1195.3894240136517"/>
+        <Option name="component_pos_y" type="double" value="1871.2246694814908"/>
+        <Option name="component_width" type="double" value="196.92759098525954"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="H.1 - Join Elevation Data to Original Geometries"/>
+      <Option name="component_height" type="double" value="112.30003247452373"/>
+      <Option name="component_pos_x" type="double" value="859.3150730254386"/>
+      <Option name="component_pos_y" type="double" value="1894.090909043792"/>
+      <Option name="component_width" type="double" value="227.42108378456047"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:joinattributestable_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="DISCARD_NONMATCHING" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="bool" value="false"/>
+          </Option>
+        </Option>
+        <Option name="FIELD" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="ID"/>
+          </Option>
+        </Option>
+        <Option name="FIELDS_TO_COPY" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="StringList">
+              <Option type="QString" value="maxH"/>
+              <Option type="QString" value="minH"/>
+              <Option type="QString" value="maxHtemp"/>
+              <Option type="QString" value="minHtemp"/>
+            </Option>
+          </Option>
+        </Option>
+        <Option name="FIELD_2" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="ID"/>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:mergevectorlayers_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+        <Option name="INPUT_2" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:fieldcalculator_8"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+        <Option name="METHOD" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="1"/>
+          </Option>
+        </Option>
+        <Option name="PREFIX" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="invalid"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:joinattributestable_3" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:joinattributestable"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Joins the aggregated elevation values (maxH, minH) back to the feature table via the 'ID' field. Uses a 1:1 join to ensure each ID gets its elevation range."/>
+        <Option name="component_height" type="double" value="184.0242444335429"/>
+        <Option name="component_pos_x" type="double" value="1196.3068245360375"/>
+        <Option name="component_pos_y" type="double" value="1260.2815689939298"/>
+        <Option name="component_width" type="double" value="198.2871570649909"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="F.4 - Join Elevation Attributes"/>
+      <Option name="component_height" type="double" value="109.90929860388235"/>
+      <Option name="component_pos_x" type="double" value="857.9232489879533"/>
+      <Option name="component_pos_y" type="double" value="1235.5097069468643"/>
+      <Option name="component_width" type="double" value="225.21226684363296"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:joinattributestable_3"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="DISCARD_NONMATCHING" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="bool" value="false"/>
+          </Option>
+        </Option>
+        <Option name="FIELD" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="ID"/>
+          </Option>
+        </Option>
+        <Option name="FIELDS_TO_COPY" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="StringList">
+              <Option type="QString" value=""/>
+            </Option>
+          </Option>
+        </Option>
+        <Option name="FIELD_2" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="ID"/>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:aggregate_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+        <Option name="INPUT_2" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:aggregate_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+        <Option name="METHOD" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="int" value="1"/>
+          </Option>
+        </Option>
+        <Option name="PREFIX" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="invalid"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:mergevectorlayers_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:mergevectorlayers"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Merges the three separately processed feature paths (from B, C, and D) into a single layer.  All features now have uniform 'ID' and 'Code' fields regardless of their original format."/>
+        <Option name="component_height" type="double" value="96.29230571519781"/>
+        <Option name="component_pos_x" type="double" value="1327.548752804222"/>
+        <Option name="component_pos_y" type="double" value="566.8750934032712"/>
+        <Option name="component_width" type="double" value="192.56902575567244"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="E. Merge Paths via ID"/>
+      <Option name="component_height" type="double" value="99.72653484482629"/>
+      <Option name="component_pos_x" type="double" value="990.6860405589566"/>
+      <Option name="component_pos_y" type="double" value="566.9922786037703"/>
+      <Option name="component_width" type="double" value="200.8038039683958"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:mergevectorlayers_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="CRS" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="invalid"/>
+          </Option>
+        </Option>
+        <Option name="LAYERS" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:refactorfields_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:refactorfields_2"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:refactorfields_3"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:refactorfields_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:refactorfields"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Creates two new fields: 'ID' from the ID field and 'Code' from the Code field (or '---' if no Code field was selected or the value is empty). Blank spaces in the Code are removed. Values that are not a number result in ID = NULL.  This path processes features where ID and Code are stored in separate attribute fields."/>
+        <Option name="component_height" type="double" value="238.41857240801465"/>
+        <Option name="component_pos_x" type="double" value="912.7402472954748"/>
+        <Option name="component_pos_y" type="double" value="352.20456663886796"/>
+        <Option name="component_width" type="double" value="157.97758894950178"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="B. Refactor Fields 'ID'+'Code': Separate ID and Code"/>
+      <Option name="component_height" type="double" value="146.51475069200546"/>
+      <Option name="component_pos_x" type="double" value="726.680063438968"/>
+      <Option name="component_pos_y" type="double" value="381.2039075821105"/>
+      <Option name="component_width" type="double" value="156.49912353124114"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:refactorfields_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELDS_MAPPING" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="List">
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="try(to_int(attribute($currentfeature, @id_field)),NULL)"/>
+                <Option name="length" type="int" value="0"/>
+                <Option name="name" type="QString" value="ID"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="2"/>
+                <Option name="type_name" type="QString" value="integer"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="CASE&#xa;WHEN @code_field IS NULL THEN '---'&#xa;ELSE coalesce(nullif(replace(to_string(attribute($currentfeature, @code_field)),' ',''),''),'---')&#xa;END"/>
+                <Option name="length" type="int" value="100"/>
+                <Option name="name" type="QString" value="Code"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="10"/>
+                <Option name="type_name" type="QString" value="text"/>
+              </Option>
+            </Option>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:filter_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT_ID+CODE"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:refactorfields_2" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:refactorfields"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Splits the value of the ID field at the first underscore: the number before it is assigned to 'ID', everything after it to 'Code' (format: 'ID_Code'). The Code may contain underscores. Missing codes are set to '---'."/>
+        <Option name="component_height" type="double" value="238.74411103933522"/>
+        <Option name="component_pos_x" type="double" value="1288.0552664180143"/>
+        <Option name="component_pos_y" type="double" value="352.57570574800957"/>
+        <Option name="component_width" type="double" value="148.79485622033144"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="C. Refactor Fields 'ID_Code': Split ID_Code Format"/>
+      <Option name="component_height" type="double" value="147.23501528715516"/>
+      <Option name="component_pos_x" type="double" value="1104.3136926061725"/>
+      <Option name="component_pos_y" type="double" value="381.89222613317514"/>
+      <Option name="component_width" type="double" value="155.62812840344333"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:refactorfields_2"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELDS_MAPPING" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="List">
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="try(to_int(regexp_substr(attribute($currentfeature, @id_field),'^(\\d+)(?:_|$)')),NULL)"/>
+                <Option name="length" type="int" value="0"/>
+                <Option name="name" type="QString" value="ID"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="2"/>
+                <Option name="type_name" type="QString" value="integer"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="coalesce(nullif(replace(regexp_substr(attribute($currentfeature, @id_field),'^[^_]*_(.*)$'),' ',''),''),'---')"/>
+                <Option name="length" type="int" value="100"/>
+                <Option name="name" type="QString" value="Code"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="10"/>
+                <Option name="type_name" type="QString" value="text"/>
+              </Option>
+            </Option>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:filter_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT_ID_CODE"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:refactorfields_3" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:refactorfields"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Splits the value of the ID field at the last underscore: everything before it is assigned to 'Code', the number after it to 'ID' (format: 'Code_ID'). The Code may contain underscores. Missing codes are set to '---'."/>
+        <Option name="component_height" type="double" value="238.19216693985913"/>
+        <Option name="component_pos_x" type="double" value="1657.0663389131496"/>
+        <Option name="component_pos_y" type="double" value="352.1165846235475"/>
+        <Option name="component_width" type="double" value="145.04741818422303"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="D. Refactor Fields 'Code_ID': Split Code_ID Format"/>
+      <Option name="component_height" type="double" value="146.9343187941127"/>
+      <Option name="component_pos_x" type="double" value="1473.6977244267837"/>
+      <Option name="component_pos_y" type="double" value="381.23148965962184"/>
+      <Option name="component_width" type="double" value="154.45709814340069"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:refactorfields_3"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELDS_MAPPING" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="List">
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="try(to_int(regexp_substr(attribute($currentfeature, @id_field),'(?:^|_)(\\d+)$')),NULL)"/>
+                <Option name="length" type="int" value="0"/>
+                <Option name="name" type="QString" value="ID"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="2"/>
+                <Option name="type_name" type="QString" value="integer"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="coalesce(nullif(replace(regexp_substr(attribute($currentfeature, @id_field),'^(.*)_[^_]*$'),' ',''),''),'---')"/>
+                <Option name="length" type="int" value="100"/>
+                <Option name="name" type="QString" value="Code"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="10"/>
+                <Option name="type_name" type="QString" value="text"/>
+              </Option>
+            </Option>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:filter_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT_CODE_ID"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:refactorfields_4" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:refactorfields"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Finalizes the field structure: Creates 'shptype' based on geometry type (2=Line, 3=Polygon), adds layer metadata (originfile, of_epsg), and generates formatted identifier fields (IDstring, ID_code, code_ID) for compatibility with downstream workflows. Features without a valid ID receive no elevation attributes."/>
+        <Option name="component_height" type="double" value="133.7718083287209"/>
+        <Option name="component_pos_x" type="double" value="1195.575150413655"/>
+        <Option name="component_pos_y" type="double" value="2038.9434096096145"/>
+        <Option name="component_width" type="double" value="196.84455974791555"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="H.2 - Finalize Output Fields"/>
+      <Option name="component_height" type="double" value="111.95423121438739"/>
+      <Option name="component_pos_x" type="double" value="858.7101642564572"/>
+      <Option name="component_pos_y" type="double" value="2042.0367997534709"/>
+      <Option name="component_width" type="double" value="226.85357148459047"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:refactorfields_4"/>
+      <Option name="outputs" type="Map">
+        <Option name="psyche_output" type="Map">
+          <Option name="child_id" type="QString" value="native:refactorfields_4"/>
+          <Option name="color" type="QString" value=""/>
+          <Option name="comment" type="Map">
+            <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+            <Option name="component_description" type="QString" value="Specify the output location for the processed layer. The output will contain all original features with added elevation and identifier attributes compatible with AS4QGIS Synthesis outputs."/>
+            <Option name="component_height" type="double" value="94.21162615593539"/>
+            <Option name="component_pos_x" type="double" value="1195.6195198145826"/>
+            <Option name="component_pos_y" type="double" value="2164.5897598369866"/>
+            <Option name="component_width" type="double" value="195.98261782637383"/>
+            <Option name="outputs_collapsed" type="bool" value="true"/>
+            <Option name="parameters_collapsed" type="bool" value="true"/>
+          </Option>
+          <Option name="component_description" type="QString" value="psyche_output"/>
+          <Option name="component_height" type="double" value="60.15857601041671"/>
+          <Option name="component_pos_x" type="double" value="860.0425439798421"/>
+          <Option name="component_pos_y" type="double" value="2158.198632596524"/>
+          <Option name="component_width" type="double" value="226.91802873160043"/>
+          <Option name="default_value" type="Map">
+            <Option name="class" type="QString" value="QgsProcessingOutputLayerDefinition"/>
+            <Option name="create_options" type="Map">
+              <Option name="fileEncoding" type="QString" value="UTF-8"/>
+            </Option>
+            <Option name="sink" type="Map">
+              <Option name="active" type="bool" value="true"/>
+              <Option name="type" type="int" value="1"/>
+              <Option name="val" type="QString" value="TEMPORARY_OUTPUT"/>
+            </Option>
+          </Option>
+          <Option name="mandatory" type="bool" value="true"/>
+          <Option name="name" type="QString" value="psyche_output"/>
+          <Option name="output_name" type="QString" value="OUTPUT"/>
+          <Option name="outputs_collapsed" type="bool" value="true"/>
+          <Option name="parameters_collapsed" type="bool" value="true"/>
+        </Option>
+      </Option>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="FIELDS_MAPPING" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="List">
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="ID"/>
+                <Option name="length" type="int" value="0"/>
+                <Option name="name" type="QString" value="ID"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="2"/>
+                <Option name="type_name" type="QString" value="integer"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="code"/>
+                <Option name="length" type="int" value="100"/>
+                <Option name="name" type="QString" value="code"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="10"/>
+                <Option name="type_name" type="QString" value="text"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="CASE&#xa;WHEN geometry_type($geometry) = 'Line' THEN 2&#xa;WHEN geometry_type($geometry) = 'Polygon' THEN 3&#xa;else NULL&#xa;END"/>
+                <Option name="length" type="int" value="2"/>
+                <Option name="name" type="QString" value="shptype"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="2"/>
+                <Option name="type_name" type="QString" value="integer"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="if(&quot;ID&quot; IS NULL, NULL, &quot;maxH&quot;)"/>
+                <Option name="length" type="int" value="20"/>
+                <Option name="name" type="QString" value="maxH"/>
+                <Option name="precision" type="int" value="3"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="6"/>
+                <Option name="type_name" type="QString" value="double precision"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="if(&quot;ID&quot; IS NULL, NULL, &quot;minH&quot;)"/>
+                <Option name="length" type="int" value="20"/>
+                <Option name="name" type="QString" value="minH"/>
+                <Option name="precision" type="int" value="3"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="6"/>
+                <Option name="type_name" type="QString" value="double precision"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="if(&quot;ID&quot; IS NULL, NULL, &quot;maxHtemp&quot;)"/>
+                <Option name="length" type="int" value="0"/>
+                <Option name="name" type="QString" value="maxHtemp"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="14"/>
+                <Option name="type_name" type="QString" value="date"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="if(&quot;ID&quot; IS NULL, NULL, &quot;minHtemp&quot;)"/>
+                <Option name="length" type="int" value="0"/>
+                <Option name="name" type="QString" value="minHtemp"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="14"/>
+                <Option name="type_name" type="QString" value="date"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="layer_property( @input_layer, 'name')"/>
+                <Option name="length" type="int" value="254"/>
+                <Option name="name" type="QString" value="originfile"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="10"/>
+                <Option name="type_name" type="QString" value="text"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="layer_property( @input_layer, 'crs')"/>
+                <Option name="length" type="int" value="254"/>
+                <Option name="name" type="QString" value="of_epsg"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="10"/>
+                <Option name="type_name" type="QString" value="text"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="if(length(to_string(&quot;ID&quot;))&lt;4, lpad(to_string(&quot;ID&quot;),4,'0'), to_string(&quot;ID&quot;))"/>
+                <Option name="length" type="int" value="254"/>
+                <Option name="name" type="QString" value="IDstring"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="10"/>
+                <Option name="type_name" type="QString" value="text"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="if(length(to_string(&quot;ID&quot;))&lt;4, lpad(to_string(&quot;ID&quot;),4,'0'), to_string(&quot;ID&quot;)) || '_' || &quot;code&quot;"/>
+                <Option name="length" type="int" value="254"/>
+                <Option name="name" type="QString" value="ID_code"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="10"/>
+                <Option name="type_name" type="QString" value="text"/>
+              </Option>
+              <Option type="Map">
+                <Option name="alias" type="invalid"/>
+                <Option name="comment" type="invalid"/>
+                <Option name="expression" type="QString" value="&quot;code&quot; || '_' || if(length(to_string(&quot;ID&quot;))&lt;4, lpad(to_string(&quot;ID&quot;),4,'0'), to_string(&quot;ID&quot;))"/>
+                <Option name="length" type="int" value="254"/>
+                <Option name="name" type="QString" value="code_ID"/>
+                <Option name="precision" type="int" value="0"/>
+                <Option name="sub_type" type="int" value="0"/>
+                <Option name="type" type="int" value="10"/>
+                <Option name="type_name" type="QString" value="text"/>
+              </Option>
+            </Option>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:joinattributestable_1"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:extractbyexpression_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:extractbyexpression"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="W.1 - Extracts features without a valid ID or without elevation (no Z-values). Used by W.2 and W.3."/>
+        <Option name="component_height" type="double" value="150"/>
+        <Option name="component_pos_x" type="double" value="470"/>
+        <Option name="component_pos_y" type="double" value="2345"/>
+        <Option name="component_width" type="double" value="230"/>
+        <Option name="outputs_collapsed" type="bool" value="false"/>
+        <Option name="parameters_collapsed" type="bool" value="false"/>
+      </Option>
+      <Option name="component_description" type="QString" value="W.1 Extract incomplete features"/>
+      <Option name="component_height" type="double" value="90"/>
+      <Option name="component_pos_x" type="double" value="215"/>
+      <Option name="component_pos_y" type="double" value="2345"/>
+      <Option name="component_width" type="double" value="230"/>
+      <Option name="dependencies"/>
+      <Option name="id" type="QString" value="native:extractbyexpression_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="EXPRESSION" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="&quot;ID&quot; IS NULL OR &quot;maxH&quot; IS NULL"/>
+          </Option>
+        </Option>
+        <Option name="INPUT" type="List">
+          <Option type="Map">
+            <Option name="child_id" type="QString" value="native:refactorfields_4"/>
+            <Option name="output_name" type="QString" value="OUTPUT"/>
+            <Option name="source" type="int" value="1"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:raisewarning_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:raisewarning"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="W.2 - Raises a log warning if W.1 found incomplete features. Lists the first 20 different entries."/>
+        <Option name="component_height" type="double" value="150"/>
+        <Option name="component_pos_x" type="double" value="1025"/>
+        <Option name="component_pos_y" type="double" value="2345"/>
+        <Option name="component_width" type="double" value="230"/>
+        <Option name="outputs_collapsed" type="bool" value="false"/>
+        <Option name="parameters_collapsed" type="bool" value="false"/>
+      </Option>
+      <Option name="component_description" type="QString" value="W.2 Raise warning: incomplete features"/>
+      <Option name="component_height" type="double" value="90"/>
+      <Option name="component_pos_x" type="double" value="770"/>
+      <Option name="component_pos_y" type="double" value="2345"/>
+      <Option name="component_width" type="double" value="230"/>
+      <Option name="dependencies" type="List">
+        <Option type="Map">
+          <Option name="child_id" type="QString" value="native:extractbyexpression_1"/>
+          <Option name="conditional_branch" type="QString" value=""/>
+        </Option>
+      </Option>
+      <Option name="id" type="QString" value="native:raisewarning_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="CONDITION" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="layer_property(@W_1_Extract_incomplete_features_OUTPUT,'feature_count') > 0"/>
+          </Option>
+        </Option>
+        <Option name="MESSAGE" type="List">
+          <Option type="Map">
+            <Option name="expression" type="QString" value="char(10) || '────────────────────────────────────────' || char(10)&#xa;|| 'W.2  INCOMPLETE FEATURES:  ' || layer_property(var('W_1_' || 'Extract_incomplete_features_OUTPUT'),'feature_count') || char(10) || '────────────────────────────────────────' || char(10)&#xa;|| 'Problem:  The feature has no valid ID, or its geometry has no Z-values.' || char(10)&#xa;|| 'Effect:  The feature is kept, but its ID or elevation attributes are empty.' || char(10)&#xa;|| 'Fix:  Check ID_Field, Identifier_Composition and the Z-values of the input layer.' || char(10) || char(10)&#xa;|| 'Affected features:' || char(10)&#xa;|| with_variable('list', array_sort(string_to_array(aggregate(layer:=var('W_1_' || 'Extract_incomplete_features_OUTPUT'), aggregate:='concatenate_unique', expression:=if(&quot;ID&quot; IS NULL, 'no valid ID  (code: ' || &quot;code&quot; || ')', 'no Z-values:  ' || &quot;ID_code&quot;), concatenator:=char(10)), char(10))),&#xa; array_to_string(array_foreach(array_slice(@list,0,19), '    •  ' || @element), char(10))&#xa; || if(array_length(@list)>20, char(10) || '    …  and ' || (array_length(@list)-20) || ' more', ''))"/>
+            <Option name="source" type="int" value="3"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option name="native:raisemessage_1" type="Map">
+      <Option name="active" type="bool" value="true"/>
+      <Option name="alg_config"/>
+      <Option name="alg_id" type="QString" value="native:raisemessage"/>
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="W.3 - Writes a summary to the log: number of features and number of problems found. Runs last. The variable names are split on purpose, so that the designer draws no connecting lines across the pipeline. Do not rename H.2 and W.1."/>
+        <Option name="component_height" type="double" value="150"/>
+        <Option name="component_pos_x" type="double" value="1580"/>
+        <Option name="component_pos_y" type="double" value="2345"/>
+        <Option name="component_width" type="double" value="230"/>
+        <Option name="outputs_collapsed" type="bool" value="false"/>
+        <Option name="parameters_collapsed" type="bool" value="false"/>
+      </Option>
+      <Option name="component_description" type="QString" value="W.3 Raise message: summary"/>
+      <Option name="component_height" type="double" value="90"/>
+      <Option name="component_pos_x" type="double" value="1325"/>
+      <Option name="component_pos_y" type="double" value="2345"/>
+      <Option name="component_width" type="double" value="230"/>
+      <Option name="dependencies" type="List">
+        <Option type="Map">
+          <Option name="child_id" type="QString" value="native:raisewarning_1"/>
+          <Option name="conditional_branch" type="QString" value=""/>
+        </Option>
+      </Option>
+      <Option name="id" type="QString" value="native:raisemessage_1"/>
+      <Option name="outputs"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="params" type="Map">
+        <Option name="CONDITION" type="List">
+          <Option type="Map">
+            <Option name="source" type="int" value="2"/>
+            <Option name="static_value" type="QString" value="true"/>
+          </Option>
+        </Option>
+        <Option name="MESSAGE" type="List">
+          <Option type="Map">
+            <Option name="expression" type="QString" value="char(10) || '────────────────────────────────────────' || char(10) || 'AS4QGIS PSYCHE  -  SUMMARY' || char(10) || '────────────────────────────────────────' || char(10)&#xa;|| 'Output:' || char(10) || '    •  features:  ' || layer_property(var('H_2_-_' || 'Finalize_Output_Fields_OUTPUT'),'feature_count') || char(10) || char(10)&#xa;|| if(layer_property(var('W_1_' || 'Extract_incomplete_features_OUTPUT'),'feature_count')=0, 'Check:  no problems found.', 'Check:' || char(10)&#xa; || '    •  features without a valid ID (W.2):  ' || coalesce(aggregate(layer:=var('W_1_' || 'Extract_incomplete_features_OUTPUT'), aggregate:='count', expression:=1, filter:=&quot;ID&quot; IS NULL),0) || char(10)&#xa; || '    •  features without Z-values (W.2):  ' || coalesce(aggregate(layer:=var('W_1_' || 'Extract_incomplete_features_OUTPUT'), aggregate:='count', expression:=1, filter:=&quot;ID&quot; IS NOT NULL AND &quot;maxH&quot; IS NULL),0))&#xa;|| char(10)"/>
+            <Option name="source" type="int" value="3"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+  </Option>
+  <Option name="designerParameterValues"/>
+  <Option name="groupBoxes" type="List">
+    <Option type="Map">
+      <Option name="color" type="QString" value="157,255,121,255,rgb:0.6156863,1,0.4745098,1"/>
+      <Option name="component_description" type="QString" value="                                                  &#xa;                                                  &#xa;                     **   =                       &#xa;                    ****   =+                     &#xa;                   ******   ++=                   &#xa;                  ********   +++                  &#xa;                 *********    +++=                &#xa;                *********       +++                &#xa;               *********    *      +++               &#xa;              *********    ***    =+++              &#xa;             *********    *****    =+++             &#xa;            *********    *******    =+++            &#xa;           *********      *********    ++++           &#xa;          *********        *********    +++=          &#xa;         *********          *********      =+++         &#xa;         *********               *********   +++=        &#xa;                                                *********     +++=       &#xa;      *******************    *********   ++++      &#xa;     *********************    *********   +++=     &#xa;    ***********************   *********   +++=    &#xa;    ***********************    *********    ===    &#xa;                                                  &#xa;                                                  "/>
+      <Option name="component_height" type="double" value="403.01433405766625"/>
+      <Option name="component_pos_x" type="double" value="326.0776790609998"/>
+      <Option name="component_pos_y" type="double" value="846.3583195291839"/>
+      <Option name="component_width" type="double" value="565.1135131788858"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{045173f5-74f4-42ce-95d6-851d5ca12a2d}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="component_description" type="QString" value="A. Input Format Identification"/>
+      <Option name="component_height" type="double" value="152.43715803872152"/>
+      <Option name="component_pos_x" type="double" value="1173.9339786344449"/>
+      <Option name="component_pos_y" type="double" value="146.07134329525252"/>
+      <Option name="component_width" type="double" value="1109.428922560448"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{074aae25-fc3e-4612-a339-2c0acef57fd8}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="component_description" type="QString" value="G. Pseudo Temporal Height Datum per ID"/>
+      <Option name="component_height" type="double" value="404.9745306898597"/>
+      <Option name="component_pos_x" type="double" value="851.8848198542945"/>
+      <Option name="component_pos_y" type="double" value="1566.488558099936"/>
+      <Option name="component_width" type="double" value="464.5706247138141"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{0ef6d0ca-5390-494a-a52b-63971a0f59c0}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value="51,160,44,255,rgb:0.2,0.627451,0.172549,1"/>
+      <Option name="component_description" type="QString" value="21.12.2026 - latest Update"/>
+      <Option name="component_height" type="double" value="43.93195137310547"/>
+      <Option name="component_pos_x" type="double" value="326.00373766780115"/>
+      <Option name="component_pos_y" type="double" value="504.57489922463685"/>
+      <Option name="component_width" type="double" value="565.5262094111796"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{100073bb-d302-4327-a730-d8c4c024f4b7}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="component_description" type="QString" value="F. Factual Max &amp; Min Heights per ID"/>
+      <Option name="component_height" type="double" value="706.619687405195"/>
+      <Option name="component_pos_x" type="double" value="851.4769337479433"/>
+      <Option name="component_pos_y" type="double" value="998.8009993403128"/>
+      <Option name="component_width" type="double" value="464.3602947667054"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{447b036c-4f0b-43b7-a6ca-486282373372}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="component_description" type="QString" value="H. Final Adjustments and Attribute Values"/>
+      <Option name="component_height" type="double" value="431.81082005023495"/>
+      <Option name="component_pos_x" type="double" value="853.3766551088587"/>
+      <Option name="component_pos_y" type="double" value="1996.3304515707805"/>
+      <Option name="component_width" type="double" value="464.5706247138141"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{530a1bad-70ec-4ef8-9993-9eab75c4cdbb}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="component_description" type="QString" value="B. Identifier_Composition 'ID'+'Code'&#xa;e.g. '1'+'VF' / '0001'+'VF'&#xa;"/>
+      <Option name="component_height" type="double" value="238.26453968291088"/>
+      <Option name="component_pos_x" type="double" value="722.8079979872448"/>
+      <Option name="component_pos_y" type="double" value="352.31320752922454"/>
+      <Option name="component_width" type="double" value="206.0382758802259"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{6bdc40b4-0a10-4bdf-9ece-3368c849c286}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value="51,160,44,255,rgb:0.2,0.627451,0.172549,1"/>
+      <Option name="component_description" type="QString" value="generated with QGIS 4.2.2-Belém do Pará"/>
+      <Option name="component_height" type="double" value="44.340773369260006"/>
+      <Option name="component_pos_x" type="double" value="325.95331847163123"/>
+      <Option name="component_pos_y" type="double" value="555.8132966954585"/>
+      <Option name="component_width" type="double" value="565.1973676310823"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{7377ec82-8da2-4f56-a8f8-35778b257d93}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value="253,191,111,255,rgb:0.9921569,0.7490196,0.4352941,1"/>
+      <Option name="component_description" type="QString" value="&#xa;Purpose:&#xa;&#xa;Psyche complements the AS4QGIS Synthesis algorithm by adding the same attribute structure to existing line or polygon measurements that Synthesis generates from point data. This enables seamless merging of different survey datasets.&#xa;&#xa;_____________________________&#xa;&#xa;Background:&#xa;&#xa;While total station fieldwork produces only point measurements that Synthesis processes according to their &quot;ArchSurv-String&quot; and &quot;Code&quot; Values into points, polylines, and polygons in-office, it's common to have polylines and polygons created by other means—such as digitizing on georeferenced 3D models or importing existing CAD files. Psyche standardizes these datasets to match the Synthesis output format.&#xa;&#xa;&#xa;_____________________________&#xa;&#xa;What the Algorithm Does:&#xa;&#xa;Psyche processes line and polygon features with Z-values to generate:&#xa;&#xa;- Standardized ID and Code fields from various identifier formats&#xa;- Elevation attributes (maxH, minH) calculated from geometry vertices&#xa;- Temporal pseudo-dates (maxHtemp, minHtemp) for visualization in QGIS temporal controller&#xa;- Geometry type classification (shptype: 2=Line, 3=Polygon)&#xa;- Formatted identifier strings (IDstring, ID_code, code_ID)&#xa;- Layer metadata (originfile, of_epsg)&#xa;&#xa;The result is a dataset with the same attribute structure as Synthesis outputs, allowing different survey data sources to be combined and analyzed together seamlessly."/>
+      <Option name="component_height" type="double" value="709.6260022017307"/>
+      <Option name="component_pos_x" type="double" value="325.435862827914"/>
+      <Option name="component_pos_y" type="double" value="1413.8675100119142"/>
+      <Option name="component_width" type="double" value="569.6653482321699"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{93928469-d22a-481b-82d4-ed88633d28a0}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value="51,160,44,255,rgb:0.2,0.627451,0.172549,1"/>
+      <Option name="component_description" type="QString" value="Python-Version: 3.12.14"/>
+      <Option name="component_height" type="double" value="49.79897408730454"/>
+      <Option name="component_pos_x" type="double" value="325.7910711543982"/>
+      <Option name="component_pos_y" type="double" value="610.8580083075461"/>
+      <Option name="component_width" type="double" value="564.9585771159495"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{a143474e-d271-4c54-a591-e0427e367669}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value="236,201,119,255,rgb:0.9254902,0.7882353,0.4666667,1"/>
+      <Option name="component_description" type="QString" value="Version Control&#xa;------------------&#xa;Version 1.0.0 - 20.01.26&#xa;Initial release of Psyche algorithm as a companion tool to AS4QGIS 1.1.9 Synthesis, enabling attribute standardization for line and polygon survey data.&#xa;&#xa;Version 1.1.1 - 21.12.2026&#xa;- Feature numbers with more than 4 digits are supported. They were cut to 4 digits in &quot;IDstring&quot;, &quot;ID_code&quot; and &quot;code_ID&quot; before.&#xa;- Features with an invalid ID are no longer lost. They are kept with ID = NULL and without elevation attributes.&#xa;- Codes may contain underscores (e.g. '41_VF_2').&#xa;- Missing codes are set to '---' and blank spaces are removed, as in Synthesis.&#xa;- W.1 / W.2: new log warning for features without a valid ID or without Z-values.&#xa;- W.3: new log summary with the number of features and the number of problems found.&#xa;- Field lengths, comments and model help revised."/>
+      <Option name="component_height" type="double" value="1567.7038533829136"/>
+      <Option name="component_pos_x" type="double" value="1517.5251228162506"/>
+      <Option name="component_pos_y" type="double" value="1428.8964252424012"/>
+      <Option name="component_width" type="double" value="422.96621372849967"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{b0db705a-ba1e-436d-9ff0-a1a015d1d673}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="component_description" type="QString" value="C. Identifier_Composition 'ID_Code'&#xa;e.g. '1_VF' / '0001_VF'&#xa;"/>
+      <Option name="component_height" type="double" value="238.2645396829109"/>
+      <Option name="component_pos_x" type="double" value="1103.4453272269247"/>
+      <Option name="component_pos_y" type="double" value="352.33313414196186"/>
+      <Option name="component_width" type="double" value="206.03827588022585"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{bbf2dc50-8cb4-493b-a716-ec9ade82af79}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="component_description" type="QString" value="D. Identifier_Composition 'Code_ID'&#xa;e.g. 'F7_1' / 'F7_0001'&#xa;"/>
+      <Option name="component_height" type="double" value="238.2645396829109"/>
+      <Option name="component_pos_x" type="double" value="1473.0038473646716"/>
+      <Option name="component_pos_y" type="double" value="352.33313414196186"/>
+      <Option name="component_width" type="double" value="206.03827588022568"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{c5e41d6c-78cd-47b3-9f94-c54d9b2e5c3b}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value="230,224,181,255,rgb:0.9019608,0.8784314,0.7098039,1"/>
+      <Option name="component_description" type="QString" value="AS4QGIS - ArchSurv for QGIS (by Thomas Leutgeb)&#xa;V.1.1.1 - Psyche"/>
+      <Option name="component_height" type="double" value="42.83193928949876"/>
+      <Option name="component_pos_x" type="double" value="1174.0553468044407"/>
+      <Option name="component_pos_y" type="double" value="39.60860016494517"/>
+      <Option name="component_width" type="double" value="1109.5769831014343"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{d06c1352-d8cd-4bc2-9dd5-27c03d14c6e0}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="component_description" type="QString" value="E. Connect Paths"/>
+      <Option name="component_height" type="double" value="152.43715803872152"/>
+      <Option name="component_pos_x" type="double" value="1174.6245247455977"/>
+      <Option name="component_pos_y" type="double" value="558.9038856978341"/>
+      <Option name="component_width" type="double" value="1110.1545154675766"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{d3af064b-417a-4e51-9d44-dda74b9b2792}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value="230,220,204,255,rgb:0.9019608,0.8627451,0.8,1"/>
+      <Option name="component_description" type="QString" value="&#xa;How to Use&#xa;&#xa;1 - Load your data: Import your line or polygon layer with Z-values into QGIS&#xa;&#xa;2 - Select the layer: Choose your input layer in the Input_Layer parameter&#xa;&#xa;3 - Identify your ID field: Select which field contains your identifier information&#xa;&#xa;4 - Choose the format: Select how your identifiers are structured (separate fields or combined with underscore)&#xa;&#xa;5 - Add Code field if needed: If using separate ID and Code fields, select the Code field&#xa;&#xa;6 - Run: Execute the algorithm and specify where to save the output&#xa;&#xa;7 - Check the log: Features without a valid ID or without Z-values are listed as a warning&#xa;&#xa;8 - Result: Your features now have standardized attributes compatible with Synthesis outputs for merging and further analysis"/>
+      <Option name="component_height" type="double" value="431.7913080480521"/>
+      <Option name="component_pos_x" type="double" value="324.9476344277128"/>
+      <Option name="component_pos_y" type="double" value="1995.8305923052997"/>
+      <Option name="component_width" type="double" value="571.2865485350778"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{e2fa1d0b-b2ea-4cb7-82e9-7b27cfa15ffe}"/>
+    </Option>
+    <Option type="Map">
+      <Option name="color" type="QString" value="255,124,1,174,rgb:1,0.4862745,0.0039216,0.682353"/>
+      <Option name="component_description" type="QString" value="Log: Warnings &amp; Summary"/>
+      <Option name="component_height" type="double" value="236"/>
+      <Option name="component_pos_x" type="double" value="884"/>
+      <Option name="component_pos_y" type="double" value="2341"/>
+      <Option name="component_width" type="double" value="1690"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+      <Option name="uuid" type="QString" value="{5b1f0c52-7a3e-4c1d-9d55-a5406d6c0a72}"/>
+    </Option>
+  </Option>
+  <Option name="help" type="Map">
+    <Option name="ALG_CREATOR" type="QString" value="Thomas Leutgeb, Stadtarchäologie Wien"/>
+    <Option name="ALG_DESC" type="QString" value="&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;>&#xa;&lt;html>&lt;head>&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; />&lt;style type=&quot;text/css&quot;>&#xa;&lt;/style>&lt;/head>&lt;body style=&quot; font-family:'.AppleSystemUIFont'; font-size:13pt; font-weight:400; font-style:normal;&quot;>&#xa;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;>&lt;span style=&quot; font-weight:600;&quot;>AS4QGIS Psyche&lt;/span> is a &lt;span style=&quot; text-decoration: underline;&quot;>data harmonization tool&lt;/span> within the &lt;span style=&quot; text-decoration: underline;&quot;>ArchSurv4QGIS suite&lt;/span>. &lt;/p>&#xa;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;>Its primary function is to equip existing line or polygon data from heterogeneous sources (e.g., CAD plans, digitized 3D models, third-party GIS exports) with the same standardized attribute schema generated by the main AS4QGIS Synthesis algorithm. It enables the seamless merging and unified analysis of archaeological survey data, regardless of its original creation method. It ensures data consistency for cartography, interpretation, and database integration.&lt;/p>&lt;/body>&lt;/html>"/>
+    <Option name="ALG_HELP_CREATOR" type="invalid"/>
+    <Option name="ALG_VERSION" type="QString" value="V.1.1.1 Psyche"/>
+    <Option name="EXAMPLES" type="QString" value="&lt;html>&lt;body>&lt;p>&lt;a href=&quot;https://github.com/l453rp0mm35/ArchSurv4QGIS&quot;>https://github.com/l453rp0mm35/ArchSurv4QGIS&lt;/a>&lt;/p>&lt;/body>&lt;/html>"/>
+    <Option name="HELP_URL" type="QString" value="https://www.archsurv4qgis.com/workflow"/>
+    <Option name="SHORT_DESCRIPTION" type="QString" value="Harmonizes external line/polygon data to the ArchSurv4QGIS attribute standard for seamless data fusion."/>
+    <Option name="code_field" type="QString" value="Attribute field containing code values: &#xa;Required when: Identifier_Composition is set to 'ID'+'Code'; &#xa;Not processed when: Using 'ID_Code' or 'Code_ID' formats; &#xa;Default: If not provided when using 'ID'+'Code' format, code values will be set to '---'."/>
+    <Option name="id_field" type="QString" value="Contains the primary identifier data in one of three supported formats: &#xa;1. &quot;ID&quot;+&quot;Code&quot; (e.g., '1' or '0001'); 2. &quot;ID_Code&quot; (e.g., '1_VF'); 3. &quot;Code_ID&quot; (e.g., 'F7_1')&#xa;The ID must be a number; the Code may contain underscores. Features without a valid ID are kept and listed as a warning in the log."/>
+    <Option name="identifier_composition" type="QString" value="Structure of identifiers in the input data: Must match the selected ID_Field format of the selected Input_Layer.&#xa;&#xa;&#xa;"/>
+    <Option name="input_layer" type="QString" value="Layer containing features to process:&#xa;Vector layer (Line or Polygon geometry); &#xa;Requirement: Must contain Z-values (elevation data)"/>
+    <Option name="psyche_output" type="QString" value="Processed layer with added attributes; &#xa;Geometry type: Same as input (Lines or Polygons); &#xa;Added attributes: ID, code, shptype, maxH, minH, maxHtemp, minHtemp, originfile, of_epsg, IDstring, ID_code, code_ID."/>
+  </Option>
+  <Option name="internal_version" type="QString" value="Version2"/>
+  <Option name="modelVariables"/>
+  <Option name="model_group" type="QString" value="AS4QGIS"/>
+  <Option name="model_name" type="QString" value="V.1.1.1 Psyche - attribute synchronization for data fusion"/>
+  <Option name="outputGroup" type="QString" value="charted_spatial_records"/>
+  <Option name="outputOrder" type="StringList">
+    <Option type="QString" value="native:refactorfields_4:OUTPUT"/>
+  </Option>
+  <Option name="parameterDefinitions" type="Map">
+    <Option name="code_field" type="Map">
+      <Option name="allow_multiple" type="bool" value="false"/>
+      <Option name="data_type" type="int" value="-1"/>
+      <Option name="default" type="invalid"/>
+      <Option name="defaultGui" type="invalid"/>
+      <Option name="default_to_all_fields" type="bool" value="false"/>
+      <Option name="description" type="QString" value="Code_Field"/>
+      <Option name="flags" type="int" value="8"/>
+      <Option name="help" type="QString" value="Attribute field containing code values: &#xa;Required when: Identifier_Composition is set to 'ID'+'Code'; &#xa;Not processed when: Using 'ID_Code' or 'Code_ID' formats; &#xa;Default: If not provided when using 'ID'+'Code' format, code values will be set to '---'."/>
+      <Option name="metadata"/>
+      <Option name="name" type="QString" value="code_field"/>
+      <Option name="parameter_type" type="QString" value="field"/>
+      <Option name="parent_layer" type="QString" value="input_layer"/>
+    </Option>
+    <Option name="id_field" type="Map">
+      <Option name="allow_multiple" type="bool" value="false"/>
+      <Option name="data_type" type="int" value="-1"/>
+      <Option name="default" type="invalid"/>
+      <Option name="defaultGui" type="invalid"/>
+      <Option name="default_to_all_fields" type="bool" value="false"/>
+      <Option name="description" type="QString" value="ID_Field"/>
+      <Option name="flags" type="int" value="0"/>
+      <Option name="help" type="QString" value="Contains the primary identifier data in one of three supported formats: &#xa;1. &quot;ID&quot;+&quot;Code&quot; (e.g., '1' or '0001'); 2. &quot;ID_Code&quot; (e.g., '1_VF'); 3. &quot;Code_ID&quot; (e.g., 'F7_1')&#xa;The ID must be a number; the Code may contain underscores. Features without a valid ID are kept and listed as a warning in the log."/>
+      <Option name="metadata"/>
+      <Option name="name" type="QString" value="id_field"/>
+      <Option name="parameter_type" type="QString" value="field"/>
+      <Option name="parent_layer" type="QString" value="input_layer"/>
+    </Option>
+    <Option name="identifier_composition" type="Map">
+      <Option name="allow_multiple" type="bool" value="false"/>
+      <Option name="default" type="invalid"/>
+      <Option name="defaultGui" type="invalid"/>
+      <Option name="description" type="QString" value="Identifier_Composition"/>
+      <Option name="flags" type="int" value="0"/>
+      <Option name="help" type="QString" value="Structure of identifiers in the input data: Must match the selected ID_Field format of the selected Input_Layer.&#xa;&#xa;&#xa;"/>
+      <Option name="metadata"/>
+      <Option name="name" type="QString" value="identifier_composition"/>
+      <Option name="options" type="StringList">
+        <Option type="QString" value="'ID'+'Code' ['1'/'0001' + 'VF'/'F7']"/>
+        <Option type="QString" value="'ID_Code' ['1_VF'; '0001_PS']"/>
+        <Option type="QString" value="'Code_ID' ['F7_1'; 'F7_0001']"/>
+      </Option>
+      <Option name="parameter_type" type="QString" value="enum"/>
+      <Option name="uses_static_strings" type="bool" value="false"/>
+    </Option>
+    <Option name="input_layer" type="Map">
+      <Option name="data_types" type="List">
+        <Option type="int" value="1"/>
+        <Option type="int" value="2"/>
+      </Option>
+      <Option name="default" type="invalid"/>
+      <Option name="defaultGui" type="invalid"/>
+      <Option name="description" type="QString" value="Input_Layer"/>
+      <Option name="flags" type="int" value="0"/>
+      <Option name="help" type="QString" value="Layer containing features to process:&#xa;Vector layer (Line or Polygon geometry); &#xa;Requirement: Must contain Z-values (elevation data)"/>
+      <Option name="metadata"/>
+      <Option name="name" type="QString" value="input_layer"/>
+      <Option name="parameter_type" type="QString" value="vector"/>
+    </Option>
+    <Option name="psyche_output" type="Map">
+      <Option name="create_by_default" type="bool" value="true"/>
+      <Option name="data_type" type="int" value="-1"/>
+      <Option name="default" type="QgsProcessingOutputLayerDefinition">
+        <Option type="Map">
+          <Option name="create_options" type="Map">
+            <Option name="fileEncoding" type="QString" value="UTF-8"/>
+          </Option>
+          <Option name="sink" type="Map">
+            <Option name="active" type="bool" value="true"/>
+            <Option name="type" type="int" value="1"/>
+            <Option name="val" type="QString" value="TEMPORARY_OUTPUT"/>
+          </Option>
+        </Option>
+      </Option>
+      <Option name="defaultGui" type="invalid"/>
+      <Option name="description" type="QString" value="psyche_output"/>
+      <Option name="flags" type="int" value="0"/>
+      <Option name="help" type="QString" value=""/>
+      <Option name="metadata" type="Map">
+        <Option name="_modelChildId" type="QString" value="native:refactorfields_4"/>
+        <Option name="_modelChildOutputName" type="QString" value="psyche_output"/>
+        <Option name="_modelChildProvider" type="QString" value="native"/>
+      </Option>
+      <Option name="name" type="QString" value="psyche_output"/>
+      <Option name="parameter_type" type="QString" value="sink"/>
+      <Option name="supports_append" type="bool" value="true"/>
+      <Option name="supports_non_file_outputs" type="bool" value="true"/>
+    </Option>
+  </Option>
+  <Option name="parameterOrder" type="StringList">
+    <Option type="QString" value="input_layer"/>
+    <Option type="QString" value="id_field"/>
+    <Option type="QString" value="identifier_composition"/>
+    <Option type="QString" value="code_field"/>
+  </Option>
+  <Option name="parameters" type="Map">
+    <Option name="code_field" type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="(Optional)&#xa;Only required if you selected 'ID'+'Code' as the identifier composition. Select the attribute field containing the Code values. If using 'ID_Code' or 'Code_ID' formats, this field is not processed."/>
+        <Option name="component_height" type="double" value="112.12131410142547"/>
+        <Option name="component_pos_x" type="double" value="393.87098403772086"/>
+        <Option name="component_pos_y" type="double" value="289.269573245248"/>
+        <Option name="component_width" type="double" value="430.99721120080517"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="code_field"/>
+      <Option name="component_height" type="double" value="112.26474977888192"/>
+      <Option name="component_pos_x" type="double" value="102.459121415424"/>
+      <Option name="component_pos_y" type="double" value="289.1131439075601"/>
+      <Option name="component_width" type="double" value="118.40499435004367"/>
+      <Option name="name" type="QString" value="code_field"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+    </Option>
+    <Option name="id_field" type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Select the attribute field that contains the layer information to be processed.&#xa;The algorithm supports three possible &quot;identifier_compositions&quot;:&#xa;&#xa;1. 'ID'+'Code' ['1'/'0001' + 'VF'/'F7']&#xa;2. 'ID_Code' ['1_VF'; '0001_PS']&#xa;3. 'Code_ID' ['F7_1'; 'F7_0001']"/>
+        <Option name="component_height" type="double" value="103.20382213455846"/>
+        <Option name="component_pos_x" type="double" value="394.1906692615044"/>
+        <Option name="component_pos_y" type="double" value="171.05118974176787"/>
+        <Option name="component_width" type="double" value="433.23838466949775"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="id_field"/>
+      <Option name="component_height" type="double" value="103.32409878390487"/>
+      <Option name="component_pos_x" type="double" value="102.06798822140269"/>
+      <Option name="component_pos_y" type="double" value="171.1761831269166"/>
+      <Option name="component_width" type="double" value="118.54729644538287"/>
+      <Option name="name" type="QString" value="id_field"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+    </Option>
+    <Option name="identifier_composition" type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Choose how your identifiers are structured in your data:&#xa;&#xa;- 'ID'+'Code': ID and Code are stored in separate attribute fields&#xa;&#xa;- 'ID_Code': Combined format with ID first, then underscore, then Code (e.g., '1_VF')&#xa;&#xa;- 'Code_ID': Combined format with Code first, then underscore, then ID (e.g., 'F7_1')"/>
+        <Option name="component_height" type="double" value="114.26517400099266"/>
+        <Option name="component_pos_x" type="double" value="424.5177217084163"/>
+        <Option name="component_pos_y" type="double" value="413.67412134680103"/>
+        <Option name="component_width" type="double" value="368.3400378247041"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="identifier_composition"/>
+      <Option name="component_height" type="double" value="112.60646418254427"/>
+      <Option name="component_pos_x" type="double" value="135.28296049045636"/>
+      <Option name="component_pos_y" type="double" value="412.492752822524"/>
+      <Option name="component_width" type="double" value="184.56749854448384"/>
+      <Option name="name" type="QString" value="identifier_composition"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+    </Option>
+    <Option name="input_layer" type="Map">
+      <Option name="color" type="QString" value=""/>
+      <Option name="comment" type="Map">
+        <Option name="color" type="QString" value="166,206,227,255,rgb:0.6509804,0.8078431,0.8901961,1"/>
+        <Option name="component_description" type="QString" value="Select the line or polygon layer you want to process. This layer must contain features with identifier information in one of the three supported formats. The layer should have Z-values (elevation data) for the algorithm to calculate height attributes."/>
+        <Option name="component_height" type="double" value="89.75861450589254"/>
+        <Option name="component_pos_x" type="double" value="430.33304013276006"/>
+        <Option name="component_pos_y" type="double" value="62.88891393666921"/>
+        <Option name="component_width" type="double" value="355.1584126618201"/>
+        <Option name="outputs_collapsed" type="bool" value="true"/>
+        <Option name="parameters_collapsed" type="bool" value="true"/>
+      </Option>
+      <Option name="component_description" type="QString" value="input_layer"/>
+      <Option name="component_height" type="double" value="88.6450715600198"/>
+      <Option name="component_pos_x" type="double" value="142.87610670843992"/>
+      <Option name="component_pos_y" type="double" value="62.66714881547281"/>
+      <Option name="component_width" type="double" value="200.43278505696065"/>
+      <Option name="name" type="QString" value="input_layer"/>
+      <Option name="outputs_collapsed" type="bool" value="true"/>
+      <Option name="parameters_collapsed" type="bool" value="true"/>
+    </Option>
+  </Option>
+</Option>
